@@ -15,6 +15,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class Investment extends PanacheEntity {
+    public Long getId() { return id; }
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "client_id", nullable = false)
@@ -41,6 +42,23 @@ public class Investment extends PanacheEntity {
 
     @Column(name = "data_resgate")
     private LocalDate dataResgate;
+
+    public Client getClient() { return client; }
+    public void setClient(Client client) { this.client = client; }
+    public Product.TipoProduto getTipo() { return tipo; }
+    public void setTipo(Product.TipoProduto tipo) { this.tipo = tipo; }
+    public BigDecimal getValor() { return valor; }
+    public void setValor(BigDecimal valor) { this.valor = valor; }
+    public BigDecimal getRentabilidade() { return rentabilidade; }
+    public void setRentabilidade(BigDecimal rentabilidade) { this.rentabilidade = rentabilidade; }
+    public LocalDate getData() { return data; }
+    public void setData(LocalDate data) { this.data = data; }
+    public Integer getPrazoMeses() { return prazoMeses; }
+    public void setPrazoMeses(Integer prazoMeses) { this.prazoMeses = prazoMeses; }
+    public StatusInvestimento getStatus() { return status; }
+    public void setStatus(StatusInvestimento status) { this.status = status; }
+    public LocalDate getDataResgate() { return dataResgate; }
+    public void setDataResgate(LocalDate dataResgate) { this.dataResgate = dataResgate; }
 
     public enum StatusInvestimento {
         ATIVO,

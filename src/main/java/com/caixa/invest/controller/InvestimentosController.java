@@ -1,4 +1,5 @@
 package com.caixa.invest.controller;
+import java.util.List;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -13,25 +14,20 @@ public class InvestimentosController {
     @GET
     @Path("/{clienteId}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getInvestimentos(@PathParam("clienteId") int clienteId) {
-        String json = """
-        [
-          {
-            "id": 1,
-            "tipo": "CDB",
-            "valor": 5000.00,
-            "rentabilidade": 0.12,
-            "data": "2025-01-15"
-          },
-          {
-            "id": 2,
-            "tipo": "Fundo Multimercado",
-            "valor": 3000.00,
-            "rentabilidade": 0.08,
-            "data": "2025-03-10"
-          }
-        ]
-        """;
-        return Response.ok(json, MediaType.APPLICATION_JSON).build();
+    public Response getInvestimentos(@PathParam("clienteId") Long clienteId) {
+        List<com.caixa.invest.domain.Investment> investimentos = com.caixa.invest.domain.Investment.list("client.id = ?1", clienteId);
+        var result = investimentos.stream().map(investment -> {
+            var map = new java.util.LinkedHashMap<String, Object>();
+            map.put("id", investment.getId());
+            map.put("tipo", investment.getTipo() != null ? investment.getTipo().name() : null);
+            map.put("valor", investment.getValor());
+            map.put("rentabilidade", investment.getRentabilidade());
+            map.put("data", investment.getData());
+            map.put("prazoMeses", investment.getPrazoMeses());
+            map.put("status", investment.getStatus() != null ? investment.getStatus().name() : null);
+            map.put("dataResgate", investment.getDataResgate());
+            return map;
+        }).toList();
+        return Response.ok(result).build();
     }
 }

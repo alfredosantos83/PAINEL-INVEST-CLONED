@@ -1,4 +1,5 @@
 package com.caixa.invest.controller;
+import java.util.List;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -13,25 +14,18 @@ public class ProdutosRecomendadosController {
     @GET
     @Path("/{perfil}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getProdutosRecomendados(@PathParam("perfil") String perfil) {
-        String json = """
-        [
-          {
-            "id": 101,
-            "nome": "CDB Caixa 2026",
-            "tipo": "CDB",
-            "rentabilidade": 0.12,
-            "risco": "Baixo"
-          },
-          {
-            "id": 102,
-            "nome": "Fundo XPTO",
-            "tipo": "Fundo",
-            "rentabilidade": 0.18,
-            "risco": "Alto"
-          }
-        ]
-        """;
-        return Response.ok(json, MediaType.APPLICATION_JSON).build();
+    public Response getProdutosRecomendados(@PathParam("perfil") Long clienteId) {
+        List<com.caixa.invest.domain.Product> produtos = com.caixa.invest.domain.Product.list("client.id = ?1", clienteId);
+        var result = produtos.stream().map(product -> {
+            var map = new java.util.LinkedHashMap<String, Object>();
+            map.put("id", product.getId());
+            map.put("nome", product.getNome());
+            map.put("tipo", product.getTipo() != null ? product.getTipo().name() : null);
+            map.put("rentabilidade", product.getRentabilidade());
+            map.put("risco", product.getRisco() != null ? product.getRisco().name() : null);
+            map.put("riscoDescricao", product.getRisco() != null ? product.getRisco().getDescricao() : null);
+            return map;
+        }).toList();
+        return Response.ok(result).build();
     }
 }

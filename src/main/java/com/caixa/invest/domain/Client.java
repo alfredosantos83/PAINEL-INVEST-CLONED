@@ -18,6 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class Client extends PanacheEntity {
+    public Long getId() { return id; }
 
     @Column(nullable = false)
     private String nome;
@@ -77,6 +78,15 @@ public class Client extends PanacheEntity {
     public enum PerfilRisco {
         CONSERVADOR,
         MODERADO,
-        AGRESSIVO
+        AGRESSIVO;
+
+        public String getDescricao() {
+            switch (this) {
+                case CONSERVADOR: return "Conservador";
+                case MODERADO: return "Moderado";
+                case AGRESSIVO: return "Agressivo";
+                default: return this.name();
+            }
+        }
     }
 }

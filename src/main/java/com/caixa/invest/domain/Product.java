@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class Product extends PanacheEntity {
+    public Long getId() { return id; }
 
     @Column(nullable = false)
     private String nome;
@@ -49,6 +50,28 @@ public class Product extends PanacheEntity {
     private Integer liquidezDias;
 
     private String descricao;
+        public String getNome() { return nome; }
+        public void setNome(String nome) { this.nome = nome; }
+        public TipoProduto getTipo() { return tipo; }
+        public void setTipo(TipoProduto tipo) { this.tipo = tipo; }
+        public BigDecimal getRentabilidade() { return rentabilidade; }
+        public void setRentabilidade(BigDecimal rentabilidade) { this.rentabilidade = rentabilidade; }
+        public NivelRisco getRisco() { return risco; }
+        public void setRisco(NivelRisco risco) { this.risco = risco; }
+        public Integer getPrazoMinimoMeses() { return prazoMinimoMeses; }
+        public void setPrazoMinimoMeses(Integer prazoMinimoMeses) { this.prazoMinimoMeses = prazoMinimoMeses; }
+        public Integer getPrazoMaximoMeses() { return prazoMaximoMeses; }
+        public void setPrazoMaximoMeses(Integer prazoMaximoMeses) { this.prazoMaximoMeses = prazoMaximoMeses; }
+        public BigDecimal getValorMinimo() { return valorMinimo; }
+        public void setValorMinimo(BigDecimal valorMinimo) { this.valorMinimo = valorMinimo; }
+        public BigDecimal getValorMaximo() { return valorMaximo; }
+        public void setValorMaximo(BigDecimal valorMaximo) { this.valorMaximo = valorMaximo; }
+        public Boolean getAtivo() { return ativo; }
+        public void setAtivo(Boolean ativo) { this.ativo = ativo; }
+        public Integer getLiquidezDias() { return liquidezDias; }
+        public void setLiquidezDias(Integer liquidezDias) { this.liquidezDias = liquidezDias; }
+        public String getDescricao() { return descricao; }
+        public void setDescricao(String descricao) { this.descricao = descricao; }
 
     public enum TipoProduto {
         CDB,
@@ -65,7 +88,16 @@ public class Product extends PanacheEntity {
     public enum NivelRisco {
         BAIXO,
         MEDIO,
-        ALTO
+        ALTO;
+
+        public String getDescricao() {
+            switch (this) {
+                case BAIXO: return "Baixo";
+                case MEDIO: return "Médio";
+                case ALTO: return "Alto";
+                default: return this.name();
+            }
+        }
     }
 
     @Generated("JPA")

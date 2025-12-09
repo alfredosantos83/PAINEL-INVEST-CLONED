@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class Telemetry extends PanacheEntity {
+    public Long getId() { return id; }
 
     @Column(name = "service_name", nullable = false)
     private String serviceName;
